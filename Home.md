@@ -1,10 +1,16 @@
 ## Functions
 
 <dl>
-<dt><a href="#callContractFunction">callContractFunction(params)</a> ⇒ <code>Promise</code></dt>
-<dd><p>Wrapper function that creates, signs, and sends a raw transaction</p>
+<dt><a href="#sendTransaction">sendTransaction(params)</a> ⇒ <code>Promise</code></dt>
+<dd><p>Wrapper function that creates, signs, and sends a raw transaction.
+transactions you send with this function will typically be state-changing
+and thus be included in the blockchain</p>
 </dd>
-<dt><a href="#createSignedRawTransaction">createSignedRawTransaction(from, privateKey, contractAddress, abi, functionName, functionArguments, web3)</a> ⇒ <code>Promise</code></dt>
+<dt><a href="#call">call(params)</a> ⇒ <code>Promise</code></dt>
+<dd><p>Sends a message call to a contract. Use this function to read state variables
+or to call constant functions</p>
+</dd>
+<dt><a href="#createSignedRawTransaction">createSignedRawTransaction(params)</a> ⇒ <code>Promise</code></dt>
 <dd><p>Creates a raw transaction object and signs it with ethereumjs-tx.
 The purpose of this function is to take care of the tedious formatting
 and hex-encoding required for creating a raw transaction</p>
@@ -14,10 +20,12 @@ and hex-encoding required for creating a raw transaction</p>
 </dd>
 </dl>
 
-<a name="callContractFunction"></a>
+<a name="sendTransaction"></a>
 
-## callContractFunction(params) ⇒ <code>Promise</code>
-Wrapper function that creates, signs, and sends a raw transaction
+## sendTransaction(params) ⇒ <code>Promise</code>
+Wrapper function that creates, signs, and sends a raw transaction.
+transactions you send with this function will typically be state-changing
+and thus be included in the blockchain
 
 **Kind**: global function
 
@@ -32,24 +40,42 @@ Wrapper function that creates, signs, and sends a raw transaction
 | params.functionArguments | <code>array</code> | the arguments in an array |
 | params.provider | <code>string</code> | the url of the provider of the remote node |
 
+<a name="call"></a>
+
+## call(params) ⇒ <code>Promise</code>
+Sends a message call to a contract. Use this function to read state variables
+or to call constant functions
+
+**Kind**: global function
+
+| Param | Type | Description |
+| --- | --- | --- |
+| params | <code>object</code> | object containing all required parameters |
+| params.contractAddress | <code>string</code> | the address of the contract you want to interact with |
+| params.abi | <code>array</code> | the abi of the contract you want to interact with |
+| params.functionName | <code>string</code> | the name of the function you want to call |
+| params.functionArguments | <code>array</code> | the arguments in an array |
+| params.provider | <code>string</code> | the url of the provider of the remote node |
+
 <a name="createSignedRawTransaction"></a>
 
-## createSignedRawTransaction(from, privateKey, contractAddress, abi, functionName, functionArguments, web3) ⇒ <code>Promise</code>
+## createSignedRawTransaction(params) ⇒ <code>Promise</code>
 Creates a raw transaction object and signs it with ethereumjs-tx.
 The purpose of this function is to take care of the tedious formatting
 and hex-encoding required for creating a raw transaction
 
 **Kind**: global function
 
-| Param | Type |
-| --- | --- |
-| from |  |
-| privateKey | <code>string</code> |
-| contractAddress | <code>string</code> |
-| abi | <code>array</code> |
-| functionName | <code>string</code> |
-| functionArguments | <code>array</code> |
-| web3 | <code>Web3</code> |
+| Param | Type | Description |
+| --- | --- | --- |
+| params | <code>object</code> | object containing all required parameters |
+| params.from | <code>string</code> |  |
+| params.privateKey | <code>string</code> |  |
+| params.contractAddress | <code>string</code> |  |
+| params.abi | <code>array</code> |  |
+| params.functionName | <code>string</code> |  |
+| params.functionArguments | <code>array</code> |  |
+| params.web3 | <code>Web3</code> |  |
 
 <a name="sendRawTransaction"></a>
 
