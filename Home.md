@@ -39,6 +39,7 @@ and thus be included in the blockchain
 | params.functionName | <code>string</code> | the name of the function you want to call |
 | params.functionArguments | <code>array</code> | the arguments in an array |
 | params.provider | <code>string</code> | the url of the provider of the remote node |
+| params.value | <code>integer</code> | (optional) value in wei you want to send with this transaction |
 
 <a name="call"></a>
 
@@ -69,13 +70,14 @@ and hex-encoding required for creating a raw transaction
 | Param | Type | Description |
 | --- | --- | --- |
 | params | <code>object</code> | object containing all required parameters |
-| params.from | <code>string</code> |  |
-| params.privateKey | <code>string</code> |  |
-| params.contractAddress | <code>string</code> |  |
-| params.abi | <code>array</code> |  |
-| params.functionName | <code>string</code> |  |
-| params.functionArguments | <code>array</code> |  |
-| params.web3 | <code>Web3</code> |  |
+| params.from | <code>string</code> | account that pays for the transaction |
+| params.privateKey | <code>string</code> | the key of the account specified in 'from' |
+| params.contractAddress | <code>string</code> | the address of the contract you want to interact with |
+| params.abi | <code>array</code> | the abi of the contract you want to interact with |
+| params.functionName | <code>string</code> | the name of the function you want to call |
+| params.functionArguments | <code>array</code> | the arguments in an array |
+| params.web3 | <code>Web3</code> | Web3 instance |
+| params.value | <code>integer</code> | (optional) value in wei you want to send with this transaction |
 
 <a name="sendRawTransaction"></a>
 
@@ -87,4 +89,4 @@ Promise based version of web3.eth.sendRawTransaction
 | Param | Type | Description |
 | --- | --- | --- |
 | rawTransaction | <code>string</code> | signed and serialized transaction. Output from createSignedRawTransaction. |
-| web3 | <code>Web3</code> |  |
+| web3 | <code>Web3</code> | Web3 instance |
